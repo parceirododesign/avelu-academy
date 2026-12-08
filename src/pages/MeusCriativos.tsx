@@ -15,7 +15,7 @@ export default function MeusCriativos() {
       {rows.length === 0 ? (
         <p className="muted">Você ainda não baixou nenhum criativo. <Link to="/criativos">Ver o acervo</Link></p>
       ) : (
-        <table>
+        <div className="table-wrap"><table>
           <thead><tr><th>Criativo</th><th>Baixado em</th><th></th></tr></thead>
           <tbody>
             {rows.map((r) => (
@@ -26,7 +26,7 @@ export default function MeusCriativos() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
     </>
   );

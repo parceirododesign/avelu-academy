@@ -1,21 +1,32 @@
 import { useState } from 'react';
-import { useAccount } from '../lib/account';
-import { storeLinks } from '../lib/config';
-import { updateAccount } from '../lib/db';
+import { useSession } from '../lib/account';
+import { slugify, storeLinks } from '../lib/config';
+import { createAccount } from '../lib/db';
 
-// Primeiro acesso em 3 passos: confirmar loja, escolher cor, confirmar WhatsApp.
+// Primeiro acesso em 3 passos: loja e link, cor da marca, WhatsApp.
 export default function Onboarding() {
-  const { account, setAccount } = useAccount();
+  const { user, reload } = useSession();
   const [step, setStep] = useState(1);
-  const [name, setName] = useState(account!.display_name);
-  const [color, setColor] = useState(account!.primary_color);
-  const [whatsapp, setWhatsapp] = useState(account!.whatsapp ?? '');
+  const [name, setName] = useState('');
+  const [slug, setSlug] = useState('');
+  const [slugTouched, setSlugTouched] = useState(false);
+  const [color, setColor] = useState('#0B5FFF');
+  const [whatsapp, setWhatsapp] = useState('');
+  const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
-  const link = storeLinks(account!.store_slug, '').full;
+  const finalSlug = slugTouched ? slug : slugify(name);
 
   async function finish() {
     setSaving(true);
-    setAccount(await updateAccount({ display_name: name, primary_color: color, whatsapp: whatsapp || null, onboarded_at: new Date().toISOString() }));
+    setError('');
+    try {
+      await createAccount(user!, { display_name: name.trim(), store_slug: finalSlug, primary_color: color, whatsapp: whatsapp || null });
+      await reload();
+    } catch (e) {
+      setError((e as Error).message);
+      setStep(1);
+      setSaving(false);
+    }
   }
 
   return (
@@ -24,15 +35,20 @@ export default function Onboarding() {
         <p className="muted">Passo {step} de 3</p>
         {step === 1 && (
           <>
-            <h2>Confirme sua loja</h2>
-            <label>Nome que aparece nos criativos<input value={name} maxLength={40} onChange={(e) => setName(e.target.value)} /></label>
-            <p className="muted">Link da loja: {link}</p>
-            <button className="primary" disabled={name.trim().length < 2} onClick={() => setStep(2)}>Continuar</button>
+            <h2>Sua loja</h2>
+            <label>Nome que aparece nos criativos<input value={name} maxLength={40} onChange={(e) => setName(e.target.value)} placeholder="João Consórcios" /></label>
+            <label>
+              Link da sua loja
+              <input value={finalSlug} onChange={(e) => { setSlugTouched(true); setSlug(slugify(e.target.value)); }} placeholder="joao-consorcios" />
+            </label>
+            <p className="muted">Vai aparecer nos criativos como {storeLinks(finalSlug || 'sua-loja', '').short}</p>
+            {error && <p className="error">{error}</p>}
+            <button className="primary" disabled={name.trim().length < 2 || finalSlug.length < 2} onClick={() => setStep(2)}>Continuar</button>
           </>
         )}
         {step === 2 && (
           <>
-            <h2>Escolha a cor da sua marca</h2>
+            <h2>Cor da sua marca</h2>
             <label>Cor principal<input type="color" value={color} onChange={(e) => setColor(e.target.value)} /></label>
             <button className="primary" onClick={() => setStep(3)}>Continuar</button>
           </>
@@ -41,8 +57,7 @@ export default function Onboarding() {
           <>
             <h2>Seu WhatsApp</h2>
             <label>WhatsApp (opcional)<input value={whatsapp} placeholder="(11) 99999-9999" onChange={(e) => setWhatsapp(e.target.value)} /></label>
-            <p className="muted">A escolha de avatar entra quando o banco de avatares licenciados estiver pronto.</p>
-            <button className="primary" disabled={saving} onClick={finish}>Começar</button>
+            <button className="primary" disabled={saving} onClick={finish}>Concluir cadastro</button>
           </>
         )}
       </div>

@@ -3,26 +3,12 @@
 -- Regra de ouro: o site é estático e fala direto com o banco pela Data API.
 -- Por isso TODA tabela exposta tem RLS ligado, e nenhuma regra aceita usuário vazio.
 --
--- Login único com a Avelu: quem emite o token (JWT) é a plataforma Avelu, e o Neon
--- valida o token pela chave pública (JWKS) da Avelu. O token precisa ter:
---   sub                 id do usuário na Avelu
---   role                "authenticated"
---   store_slug          o <nome> de app.aveluconsorcios.com.br/<nome>
---   store_name          nome de exibição da loja
---   subscription_status "active" quando a assinatura está em dia
--- auth.user_id() devolve o "sub". As outras claims são lidas por jwt_claim().
+-- Login: Neon Auth (cadastro e senha da própria Academy). auth.user_id() devolve o id
+-- do usuário logado. A assinatura fica guardada aqui, em accounts.subscription_status,
+-- e só o time Avelu (admin) muda esse status.
 --
--- Rode este arquivo no SQL Editor do Neon depois de ativar a Data API.
+-- Rode este arquivo no SQL Editor do Neon depois de ativar o Neon Auth e a Data API.
 
-create extension if not exists pgcrypto;
-
--- Lê uma claim do token da requisição (padrão PostgREST, usado pela Data API).
-create or replace function jwt_claim(name text)
-returns text
-language sql stable
-as $$
-  select nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> name;
-$$;
 
 -- ---------------------------------------------------------------------------
 -- Papéis do time Avelu
@@ -56,9 +42,9 @@ create table if not exists accounts (
   primary_color       text not null default '#0B5FFF' check (primary_color ~ '^#[0-9A-Fa-f]{6}$'),
   logo_path           text,
   avatar_id           uuid,
-  -- Espelho do status da Avelu para o painel admin; 'blocked' bloqueia só na Academy.
-  -- Só o time Avelu muda (ver grants abaixo).
-  subscription_status text not null default 'active'
+  contact_email       text,
+  -- Começa pendente; só o admin libera, bloqueia ou cancela (ver trigger abaixo).
+  subscription_status text not null default 'pending'
                       check (subscription_status in ('pending', 'active', 'blocked', 'cancelled')),
   onboarded_at        timestamptz,
   created_at          timestamptz not null default now()
@@ -72,18 +58,15 @@ as $$
   select id from accounts where owner_user_id = auth.user_id();
 $$;
 
--- Verdadeiro se a assinatura está ativa. A fonte da verdade é a Avelu (claim do token),
--- e o admin ainda pode bloquear uma conta na Academy (status 'blocked').
+-- Verdadeiro se o usuário logado tem conta com assinatura ativa.
 create or replace function my_account_active()
 returns boolean
 language sql stable security definer set search_path = public
 as $$
-  select auth.user_id() is not null
-     and jwt_claim('subscription_status') = 'active'
-     and not exists (
-       select 1 from accounts
-       where owner_user_id = auth.user_id() and subscription_status = 'blocked'
-     );
+  select exists (
+    select 1 from accounts
+    where owner_user_id = auth.user_id() and subscription_status = 'active'
+  );
 $$;
 
 -- ---------------------------------------------------------------------------
@@ -216,10 +199,29 @@ as
 revoke all on all tables in schema public from anonymous;
 revoke insert, update on accounts from authenticated;
 grant select on accounts to authenticated;
-grant insert (store_slug, display_name, whatsapp, primary_color) on accounts to authenticated;
--- store_slug não entra no update: vem do token da Avelu e não pode ser trocado.
-grant update (display_name, whatsapp, primary_color, logo_path, avatar_id, onboarded_at)
+-- No cadastro o vendedor não escolhe o status: ele nasce 'pending'.
+grant insert (store_slug, display_name, contact_email, whatsapp, primary_color, onboarded_at)
   on accounts to authenticated;
+grant update (store_slug, display_name, whatsapp, primary_color, logo_path, avatar_id, onboarded_at, subscription_status)
+  on accounts to authenticated;
+
+-- Só admin muda status e link da loja depois de criada a conta.
+create or replace function guard_account_update()
+returns trigger
+language plpgsql security definer set search_path = public
+as $$
+begin
+  if (new.subscription_status is distinct from old.subscription_status
+      or new.store_slug is distinct from old.store_slug)
+     and not is_staff(array['admin_avelu']) then
+    raise exception 'Só o time Avelu pode mudar o status da assinatura ou o link da loja';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists accounts_guard on accounts;
+create trigger accounts_guard before update on accounts
+  for each row execute function guard_account_update();
 revoke update on audit_logs from authenticated;
 revoke delete on audit_logs from authenticated;
 grant select on template_download_counts to authenticated;
@@ -250,9 +252,8 @@ create policy staff_admin_write on staff_roles for all
 -- accounts: dono lê e edita a própria; time Avelu lê todas; admin altera status.
 create policy accounts_owner_read on accounts for select
   using (owner_user_id = auth.user_id() or is_staff());
--- A conta é criada no primeiro acesso, presa ao slug da loja que veio no token.
 create policy accounts_owner_insert on accounts for insert
-  with check (owner_user_id = auth.user_id() and store_slug = jwt_claim('store_slug'));
+  with check (owner_user_id = auth.user_id());
 create policy accounts_owner_update on accounts for update
   using (owner_user_id = auth.user_id() or is_staff(array['admin_avelu']))
   with check (owner_user_id = auth.user_id() or is_staff(array['admin_avelu']));

@@ -1,74 +1,56 @@
+import { createClient } from '@neon/neon-js';
 import { config, isDemo } from './config';
 
-// Login único com a Avelu.
-// 1. O botão "Entrar" leva para config.aveluLoginUrl com ?redirect=<endereço da Academy>.
-// 2. A plataforma Avelu faz o login e volta para <redirect>#access_token=<JWT>.
-// 3. A Academy guarda o token só nesta aba (sessionStorage) e o envia em cada chamada à Data API.
-// O Neon valida a assinatura do token pela JWKS da Avelu; aqui só lemos as claims para a tela.
+// Cadastro e login da própria Academy, pelo Neon Auth (e-mail e senha).
+// O mesmo cliente leva o token do usuário em cada chamada ao banco (Data API),
+// e as regras de RLS no banco decidem o que cada um pode ver.
 
-export type Claims = {
-  sub: string;
-  name?: string;
-  email?: string;
-  store_slug?: string;
-  store_name?: string;
-  subscription_status?: string;
-  exp?: number;
-};
+export const neon = isDemo ? null : createClient({ auth: { url: config.authUrl }, dataApi: { url: config.dataApiUrl } });
 
-const KEY = 'avelu_academy_token';
+export type User = { id: string; email: string; name: string };
 
-function decode(token: string): Claims | null {
-  try {
-    const part = token.split('.')[1];
-    const json = atob(part.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(part.length / 4) * 4, '='));
-    return JSON.parse(decodeURIComponent(escape(json))) as Claims;
-  } catch {
-    return null;
-  }
+const DEMO_KEY = 'demo_user';
+
+function msg(error: unknown, fallback: string) {
+  const m = (error as { message?: string } | null)?.message ?? '';
+  if (/invalid|incorrect|credentials/i.test(m)) return 'E-mail ou senha incorretos.';
+  if (/exist|already/i.test(m)) return 'Já existe uma conta com este e-mail.';
+  if (/password/i.test(m)) return 'A senha precisa ter pelo menos 8 caracteres.';
+  return m || fallback;
 }
 
-// Lê o token que a Avelu devolveu no endereço e limpa o endereço.
-export function captureTokenFromUrl() {
-  const match = window.location.hash.match(/access_token=([^&]+)/);
-  if (!match) return;
-  sessionStorage.setItem(KEY, decodeURIComponent(match[1]));
-  history.replaceState(null, '', window.location.pathname + '#/');
-}
-
-export function getToken(): string | null {
-  if (isDemo) return null;
-  const token = sessionStorage.getItem(KEY);
-  if (!token) return null;
-  const claims = decode(token);
-  if (!claims || (claims.exp && claims.exp * 1000 < Date.now())) {
-    sessionStorage.removeItem(KEY);
-    return null;
-  }
-  return token;
-}
-
-export function getClaims(): Claims | null {
+export async function currentUser(): Promise<User | null> {
   if (isDemo) {
-    return {
-      sub: 'demo',
-      name: 'Vendedor Demonstração',
-      store_slug: 'minha-loja',
-      store_name: 'Minha Loja Consórcios',
-      subscription_status: 'active',
-    };
+    const raw = localStorage.getItem(DEMO_KEY);
+    return raw ? (JSON.parse(raw) as User) : null;
   }
-  const token = getToken();
-  return token ? decode(token) : null;
+  const { data } = await neon!.auth.getSession();
+  const u = data?.user;
+  return u ? { id: u.id, email: u.email, name: u.name ?? '' } : null;
 }
 
-export function login() {
-  if (isDemo) return;
-  const back = window.location.origin + window.location.pathname;
-  window.location.href = `${config.aveluLoginUrl}?redirect=${encodeURIComponent(back)}`;
+export async function signIn(email: string, password: string): Promise<User> {
+  if (isDemo) {
+    // Modo demonstração: qualquer e-mail e senha entram.
+    const user = { id: 'demo', email, name: email.split('@')[0] ?? 'Vendedor' };
+    localStorage.setItem(DEMO_KEY, JSON.stringify(user));
+    return user;
+  }
+  const { error } = await neon!.auth.signIn.email({ email, password });
+  if (error) throw new Error(msg(error, 'Não foi possível entrar.'));
+  return (await currentUser())!;
 }
 
-export function logout() {
-  sessionStorage.removeItem(KEY);
+export async function signUp(name: string, email: string, password: string): Promise<User> {
+  if (isDemo) return signIn(email, password);
+  const { error } = await neon!.auth.signUp.email({ name, email, password });
+  if (error) throw new Error(msg(error, 'Não foi possível criar a conta.'));
+  return (await currentUser())!;
+}
+
+export async function signOut() {
+  if (isDemo) localStorage.removeItem(DEMO_KEY);
+  else await neon!.auth.signOut();
   window.location.hash = '#/entrar';
+  window.location.reload();
 }

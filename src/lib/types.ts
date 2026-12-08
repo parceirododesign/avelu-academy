@@ -54,11 +54,12 @@ export type Account = {
   id: string;
   store_slug: string;
   display_name: string;
+  contact_email: string | null;
   whatsapp: string | null;
   primary_color: string;
   logo_path: string | null;
   avatar_id: string | null;
-  subscription_status: string;
+  subscription_status: 'pending' | 'active' | 'blocked' | 'cancelled';
   onboarded_at: string | null;
 };
 

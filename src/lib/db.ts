@@ -1,16 +1,13 @@
-import { createClient } from '@neon/neon-js';
-import { config, isDemo } from './config';
-import { getClaims, getToken } from './auth';
+import { isDemo } from './config';
+import { neon, type User } from './auth';
 import { demoCategories, demoLessons, demoTemplates, demoTips } from './demo';
 import type { Account, Category, DownloadRow, Lesson, Template, Tip } from './types';
 
-// Camada de dados. Em produção fala com a Data API do Neon com o token da Avelu;
+// Camada de dados. Em produção fala com a Data API do Neon com o token do usuário logado;
 // em modo demonstração usa os dados de exemplo e guarda o resto no navegador.
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const api: any = isDemo
-  ? null
-  : createClient({ dataApi: { url: config.dataApiUrl, getToken: async () => getToken() ?? '' } });
+const api: any = neon;
 
 function fail(error: { message?: string } | null) {
   if (error) throw new Error(error.message ?? 'Erro ao falar com o banco');
@@ -32,51 +29,74 @@ const local = {
 };
 
 // ---------- conta ----------
-export async function getOrCreateAccount(): Promise<Account> {
-  const claims = getClaims();
-  if (!claims) throw new Error('Sessão expirada');
-
-  if (isDemo) {
-    return local.get<Account>('account', {
-      id: 'demo-account',
-      store_slug: claims.store_slug ?? 'minha-loja',
-      display_name: claims.store_name ?? 'Minha Loja',
-      whatsapp: null,
-      primary_color: '#0B5FFF',
-      logo_path: null,
-      avatar_id: null,
-      subscription_status: 'active',
-      onboarded_at: null,
-    });
-  }
-
-  const { data, error } = await api.from('accounts').select('*').maybeSingle();
+export async function getMyAccount(): Promise<Account | null> {
+  if (isDemo) return local.get<Account | null>('account', null);
+  const { data, error } = await api.from('accounts').select('*').eq('owner_user_id', (await neon!.auth.getSession()).data?.user?.id).maybeSingle();
   fail(error);
-  if (data) return data as Account;
-
-  // Primeiro acesso: cria a conta presa ao slug da loja que veio no token.
-  const created = await api
-    .from('accounts')
-    .insert({
-      store_slug: claims.store_slug,
-      display_name: claims.store_name ?? claims.store_slug,
-    })
-    .select('*')
-    .single();
-  fail(created.error);
-  return created.data as Account;
+  return (data as Account) ?? null;
 }
 
-export async function updateAccount(patch: Partial<Pick<Account, 'display_name' | 'whatsapp' | 'primary_color' | 'avatar_id' | 'onboarded_at'>>) {
+export async function createAccount(user: User, input: { display_name: string; store_slug: string; primary_color: string; whatsapp: string | null }): Promise<Account> {
+  const row = { ...input, contact_email: user.email, onboarded_at: new Date().toISOString() };
   if (isDemo) {
-    const current = await getOrCreateAccount();
-    const next = { ...current, ...patch };
+    // Na demonstração a conta já nasce liberada, para dar para ver tudo.
+    const account: Account = { id: 'demo-account', logo_path: null, avatar_id: null, subscription_status: 'active', ...row };
+    local.set('account', account);
+    return account;
+  }
+  const { data, error } = await api.from('accounts').insert(row).select('*').single();
+  if (error && /duplicate|unique/i.test(error.message ?? '')) throw new Error('Esse link de loja já está em uso. Escolha outro.');
+  fail(error);
+  return data as Account;
+}
+
+export async function updateAccount(account: Account, patch: Partial<Pick<Account, 'display_name' | 'whatsapp' | 'primary_color' | 'avatar_id'>>) {
+  if (isDemo) {
+    const next = { ...account, ...patch };
     local.set('account', next);
     return next;
   }
-  const { data, error } = await api.from('accounts').update(patch).eq('owner_user_id', getClaims()?.sub).select('*').single();
+  const { data, error } = await api.from('accounts').update(patch).eq('id', account.id).select('*').single();
   fail(error);
   return data as Account;
+}
+
+// ---------- time Avelu ----------
+export type StaffRole = 'admin_avelu' | 'editor_avelu' | 'operador_avelu';
+
+export async function getMyStaffRole(user: User): Promise<StaffRole | null> {
+  // Na demonstração, quem já criou a loja também vê o painel admin.
+  if (isDemo) return local.get<Account | null>('account', null) ? 'admin_avelu' : null;
+  const { data, error } = await api.from('staff_roles').select('role').eq('user_id', user.id).maybeSingle();
+  fail(error);
+  return (data?.role as StaffRole) ?? null;
+}
+
+export async function listAccounts(): Promise<Account[]> {
+  if (isDemo) {
+    const mine = local.get<Account | null>('account', null);
+    const others = local.get<Account[]>('other_accounts', [
+      { id: 'demo-2', store_slug: 'ana-imoveis', display_name: 'Ana Imóveis e Consórcios', contact_email: 'ana@exemplo.com', whatsapp: null, primary_color: '#127A4B', logo_path: null, avatar_id: null, subscription_status: 'pending', onboarded_at: '2026-12-08' },
+    ]);
+    return mine ? [mine, ...others] : others;
+  }
+  const { data, error } = await api.from('accounts').select('*').order('created_at', { ascending: false });
+  fail(error);
+  return data as Account[];
+}
+
+export async function setAccountStatus(account: Account, status: Account['subscription_status']) {
+  if (isDemo) {
+    if (account.id === 'demo-account') local.set('account', { ...account, subscription_status: status });
+    else {
+      const others = await listAccounts();
+      local.set('other_accounts', others.filter((a) => a.id !== 'demo-account').map((a) => (a.id === account.id ? { ...a, subscription_status: status } : a)));
+    }
+    return;
+  }
+  const { error } = await api.from('accounts').update({ subscription_status: status }).eq('id', account.id);
+  fail(error);
+  await api.from('audit_logs').insert({ action: 'account.status', target: account.id, payload: { status } });
 }
 
 // ---------- acervo ----------

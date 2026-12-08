@@ -12,7 +12,7 @@ export default function MinhaLoja() {
 
   async function save() {
     try {
-      setAccount(await updateAccount({ display_name: name, primary_color: color, whatsapp: whatsapp || null }));
+      setAccount(await updateAccount(account!, { display_name: name, primary_color: color, whatsapp: whatsapp || null }));
       setMsg('Salvo. Os criativos já usam os novos dados.');
     } catch (e) {
       setMsg('Erro ao salvar: ' + (e as Error).message);
@@ -24,7 +24,7 @@ export default function MinhaLoja() {
       <h1>Minha loja</h1>
       <div className="card narrow">
         <label>Nome nos criativos<input value={name} maxLength={40} onChange={(e) => setName(e.target.value)} /></label>
-        <label>Link da loja (vem da Avelu)<input value={storeLinks(account!.store_slug, '').full} readOnly /></label>
+        <label>Link da loja (para mudar, fale com o time Avelu)<input value={storeLinks(account!.store_slug, '').full} readOnly /></label>
         <label>Cor principal<input type="color" value={color} onChange={(e) => setColor(e.target.value)} /></label>
         <label>WhatsApp<input value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} /></label>
         <button className="primary" disabled={name.trim().length < 2} onClick={save}>Salvar</button>
