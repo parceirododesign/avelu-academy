@@ -1,81 +1,53 @@
-# Diretrizes da Comunidade do YouTube — resumo aplicado ao canal
+# Diretrizes da Comunidade do YouTube — aplicadas ao Ricardo / Avelu
 
-Lido em 23/11/2026 (pt-BR). Fontes:
+Fontes (lidas em 23/11/2026, pt-BR):
 - Hub: https://support.google.com/youtube/answer/9288567
-- Discurso de ódio: https://support.google.com/youtube/answer/2801939
-- Violento ou explícito: https://support.google.com/youtube/answer/2802008
-- Desinformação: https://support.google.com/youtube/answer/10834785
-- Organizações violentas ou criminosas: https://support.google.com/youtube/answer/9229472
 - Spam e práticas enganosas: https://support.google.com/youtube/answer/2801973
-- EDCA (contexto educacional etc.): https://support.google.com/youtube/answer/6345162
+- Falsificação de identidade: https://support.google.com/youtube/answer/2801947
+- EDCA (contexto educacional): https://support.google.com/youtube/answer/6345162
 - Advertências: https://support.google.com/youtube/answer/2802032
 
-## Alcance
-Valem para vídeos (públicos, não listados e privados), Shorts, lives, comentários, links, posts e **miniaturas**. Conduta fora da plataforma também pode pesar. Declarar uso de IA **não** dá permissão para violar política alguma.
+Valem para vídeos (públicos, não listados e privados), Shorts, lives, comentários, links e **miniaturas**. Declarar uso de IA **não** dá permissão para violar nenhuma política.
 
-Categorias do hub: spam e práticas enganosas; conteúdo sensível (nudez/sexo, miniaturas, segurança infantil, automutilação, linguagem vulgar); conteúdo violento ou perigoso (perigoso, violência explícita, organizações criminosas, ódio, assédio); produtos regulamentados (armas, produtos ilegais); desinformação (geral, eleições, saúde).
+## Pontos que mais pesam no projeto
 
-## Spam, práticas enganosas e golpes
-Proibido:
-- **Produção em massa automatizada/sintética**: ex. canais com a mesma música e imagens repetitivas de IA em vários vídeos, cada um lendo roteiro de IA. Testar ferramentas ou fazer algumas variações não é problema.
-- **Conteúdo copiado** sem transformação, comentário ou valor educativo.
-- **Evasão de detecção**: acelerar áudio, espelhar, filtros em excesso.
-- **Clickbait enganoso**: título, miniatura ou descrição que promete o que o vídeo não entrega.
-- Engajamento falso, spam de comentários, links externos enganosos, golpes, redes coordenadas de canais.
+### Produção em massa sintética ✅
+- Proibido: muitos vídeos com a mesma música, mesmas imagens e mesmo roteiro de IA, só variando detalhes.
+- Para o Ricardo: **cada aula precisa de roteiro, exemplos e valor próprios**. Testar ferramentas e fazer algumas variações não é problema.
 
-## Falsificação de identidade
-Proibido se passar por pessoa, canal ou marca. Inclui **usar IA para copiar voz ou imagem de alguém** de forma que pareça ser essa pessoa ou ter o aval dela. Para o canal: voz de IA genérica ok; voz clonada de pessoa real, não.
+### Falsificação de identidade ✅
+- Proibido se passar por pessoa, canal ou marca; inclui usar IA para copiar voz ou imagem de alguém de modo que pareça a pessoa ou tenha o aval dela.
+- Para o Ricardo: voz e rosto **originais** (nunca de pessoa real sem autorização). Ele **não** se apresenta como pessoa humana real.
+- Não usar o nome ou a marca de outra administradora/empresa como se fosse a Avelu.
 
-## Discurso de ódio
-Grupos protegidos: idade, classe social, etnia/raça, deficiência, imigração, nacionalidade, religião, sexo/gênero/orientação, veteranos, **vítimas de conflito violento e familiares**.
+### Clickbait e práticas enganosas ✅
+- Título, miniatura ou descrição que prometem o que o vídeo não entrega.
+- Engajamento falso, spam de comentários, links externos enganosos, golpes.
+- Para a Avelu: sem promessa de contemplação, ganho ou condição que não conste no contrato.
 
-Proibido:
-- incitar violência ou ódio contra esses grupos;
-- desumanizar (comparar a animais, pragas, doenças);
-- afirmar superioridade/inferioridade de grupo;
-- teorias da conspiração de que um grupo é mau ou corrupto;
-- **negar ou minimizar conflito violento bem documentado ou suas vítimas** (exemplos oficiais: chamar de "farsa", "número insignificante de baixas").
+### Desinformação ✅
+- Foco em enganos com risco de dano grave. Para o canal: números, taxas e regras de consórcio sempre fiéis ao contrato e ao regulamento; exemplos marcados como simulação.
 
-EDCA: documentário sobre grupo de ódio sem apoiar as ideias; história de teorias raciais; filmagem histórica (ex. 2ª Guerra) sem promover ódio. Não se permite afirmar inferioridade de grupo com base em "ciência". **O contexto tem que estar no vídeo/áudio — título e descrição não bastam.**
+### Contexto no vídeo ✅
+- Explicações de contexto precisam estar **no vídeo** (fala ou tela). Título e descrição sozinhos não bastam.
+- Vale para a identificação do Ricardo como assistente virtual.
 
-## Conteúdo violento ou explícito
-Proibido: violência para chocar; incitação; acidentes, atentados, tortura, cadáveres, imolação com intenção de chocar; cadáveres com ferimentos graves; abuso animal.
+## Demais categorias
+Ódio, violência explícita, organizações criminosas, nudez, automutilação e produtos regulamentados (armas, drogas) praticamente não têm relação com o tema. Mantê-los fora de qualquer exemplo de aula.
 
-- Conteúdo encenado/ficcional também é coberto se o espectador não souber que é ficção. Animação/jogo claramente fictício em geral não é removido, mas pode ter restrição de idade.
-- **Nunca permitido, nem com EDCA**: agressão física/sexual violenta; filmagem feita pelo agressor em ataque com vítimas.
-- Com contexto (reportagem, zonas de guerra, crises humanitárias), conteúdo pode ficar com **restrição de idade** em vez de ser removido.
-- Fatores avaliados: foco nas imagens violentas, título/tags que buscam choque, desfoque/censura, duração, se é encenado, ator real x animação.
-- Exemplo de violação: título "Aviso: muito sangue" com imagens reais.
+## Advertências (strikes) ✅
+- **Alerta** na 1ª ocorrência, sem penalidade; treinamento opcional faz o alerta expirar em 90 dias.
+- **1ª advertência**: 1 semana sem enviar vídeos; ativa por 90 dias.
+- **2ª** em 90 dias: 2 semanas sem postar.
+- **3ª** em 90 dias: canal removido.
+- Excluir o vídeo não remove a advertência.
 
-## Organizações violentas ou criminosas
-Proibido: conteúdo produzido por elas; elogio, apoio ou justificativa de atos; recrutamento; reféns; logos/símbolos usados para elogiar; arrecadação; links para manifestos; reenvio sem modificação de material delas. Classificação baseada em listas de governos e ONU.
-
-EDCA: educativo sobre terrorismo/crime pode, com contexto **no próprio vídeo/áudio**; cenas explícitas podem levar restrição de idade. Nunca exaltar, promover ou ajudar.
-
-Para o canal: quadrilhas, garimpo ilegal, contrabando e facções podem ser tema de história se neutros e educativos, sem exaltar nem mostrar símbolo em destaque.
-
-## Desinformação
-Não cobre erro histórico comum; cobre enganos com **risco de dano grave**:
-- **Manipulação**: edição ou clipe fora de contexto; exemplo oficial — legendas com tradução incorreta que estimulam tensões geopolíticas.
-- **Atribuição errada**: imagem antiga apresentada como atual, ou de um lugar/evento apresentada como de outro.
-- Interferência em processos democráticos e censos.
-Exceções: com contexto no vídeo/áudio/título/descrição; conteúdo que condena ou combate a desinformação; opinião pessoal.
-Para o canal: foto ou vídeo de arquivo (se houver) com data e local corretos; nunca apresentar imagem de um caso como de outro; citações e traduções fiéis; cena dramatizada avisada como tal.
-
-## EDCA — exceção educativa, documental, científica, artística
-- Avaliação caso a caso; contexto **não garante** a exceção.
-- Contexto que conta: (1) informação básica — quem, o quê, quando, onde, por quê; (2) condenação, contraponto ou sátira; (3) desencorajar comportamento nocivo.
-- **Onde**: imagens/texto na tela ou narração. Em ódio, crime organizado, segurança infantil, automutilação e violência explícita, **título e descrição não bastam**. Comentários, tags e comentário fixado não contam.
-- Interesse público pode justificar exceção (ex. imagens de zona de guerra ativa), com restrição de idade.
-- **Nunca permitido, mesmo com contexto**: abuso sexual infantil; agressão sexual; decapitação; filmagem do agressor em ataque; reenvio sem modificação de propaganda terrorista/criminosa; instruções de automutilação, bombas, armas ilícitas; doxxing; spam.
-
-## Advertências (strikes)
-- **Alerta** na 1ª ocorrência, sem penalidade. Treinamento opcional: se concluído, o alerta expira 90 dias após o treinamento. Repetir a mesma política nesse período gera advertência.
-- **1ª advertência**: 1 semana sem enviar vídeos, lives, estreias, miniaturas personalizadas, posts e playlists. Fica ativa 90 dias.
-- **2ª advertência** em 90 dias: 2 semanas sem postar.
-- **3ª advertência** em 90 dias: canal removido.
-- Excluir o vídeo não remove a advertência. Abuso grave único pode encerrar o canal direto.
-- Remoções por ordem judicial ou privacidade não geram advertência. Há contestação (answer/185111).
-
-## Páginas relacionadas não resumidas aqui
-2801964 (perigoso), 2802268 (assédio), 2802167 (restrição de idade), 2802168 (encerramento), 2801947 (falsificação de identidade), 9054257 (links externos), 10835034 (eleições), 13813322 (saúde), 9229611 (produtos ilegais).
+## Checklist por vídeo do Ricardo
+- [ ] Campo "Uso de IA" = **Sim**.
+- [ ] Ricardo se identifica como assistente virtual da Avelu no vídeo e na descrição.
+- [ ] Roteiro revisado por humano e pelo jurídico/compliance da Avelu.
+- [ ] Nenhuma promessa de contemplação, prazo ou ganho.
+- [ ] Taxas e condições citadas corretamente; números marcados como simulação.
+- [ ] Música e imagens com licença comercial.
+- [ ] Título e miniatura entregam o que o vídeo mostra.
+- [ ] Público: "Não é conteúdo para crianças".
