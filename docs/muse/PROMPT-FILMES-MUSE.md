@@ -15,6 +15,12 @@ Segue as diretrizes em `.claude/` (monetização, IA e direitos, publicidade, co
 
 Pré-requisitos: Node e ffmpeg no computador onde a montagem for feita, e o Muse aberto pelo usuário no navegador.
 
+## Ferramentas (decidido em 11/12/2026)
+
+- **Imagens** (partida e cortes de ângulo): geradas no **Flow, com o Nano Banana**. Mesmos anexos, mesma descrição fixa do Ricardo e mesma conferência.
+- **Vídeos** (animação das cenas): **Muse**, a partir da imagem aprovada.
+- **Pendente:** guardar em `docs/muse/` a prova de que os termos do Flow permitem uso comercial (como foi feito para o Muse).
+
 ## 0. Regras de trabalho
 
 - **Formato de cada pedido:** (1) número e nome, ex.: "Pedido 4: cena 3, vídeo"; (2) onde colar: conversa nova ou a mesma; (3) anexos, com caminho completo e ordem; (4) texto para colar, em bloco de código; (5) como salvar: nome exato e pasta; (6) o que conferir na tela antes de baixar.
