@@ -7,8 +7,13 @@ Base: suas fontes de 10/12/2026 e as páginas oficiais do YouTube:
 
 Legenda: ✅ confirmado na página oficial · ⚠️ divergente · ❓ só nas fontes do usuário.
 
-## Quando isto vale
-Só se os vídeos do Ricardo forem publicados num **canal do YouTube com monetização** (YPP). Dentro do Academy (área do assinante) e em anúncios da Avelu, o YPP não se aplica, mas as regras de IA, identidade e conteúdo enganoso das outras páginas continuam valendo. **Decisão em aberto: a Avelu vai monetizar um canal?** Se for só canal institucional/marketing, esta página é de referência.
+## Status: SÓ REFERÊNCIA (decidido pelo usuário em 11/12/2026)
+**A Avelu não vai monetizar canal no YouTube.** O YPP (metas de horas, inscritos, pagamentos) **não se aplica**. Esta página fica como referência caso isso mude.
+
+O que continua valendo mesmo sem monetizar:
+- Divulgação de IA, identidade do Ricardo e conteúdo enganoso (ver `monetizacao-ia-direitos.md` e `diretrizes-comunidade.md`): são regras da plataforma, não do YPP.
+- Evitar persona de IA se passando por especialista financeiro: além de barrar monetização, é risco de reputação e regulatório.
+- Os termos de uso comercial do Muse continuam a confirmar, porque a Avelu é empresa e usa o vídeo para vender.
 
 ## 1. O que NÃO monetiza e como isso pega o Ricardo
 

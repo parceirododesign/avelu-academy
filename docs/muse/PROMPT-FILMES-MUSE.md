@@ -2,6 +2,8 @@
 
 Adaptado em 11/12/2026 do "Prompt mestre: filmes com o Muse" (original guardado em `prompt-original-referencia.md`). Aqui o personagem é **o Ricardo**, avatar realista e representante da Avelu Consórcios (vendas e aulas do Academy). O original era para animação de canal; este é para vídeo realista institucional.
 
+A Avelu **não monetiza canal no YouTube** (decisão de 11/12/2026): as regras de YPP são só referência; valem as de IA, identidade e conteúdo enganoso.
+
 Segue as diretrizes em `.claude/` (monetização, IA e direitos, publicidade, comunidade). Se este prompt conflitar com elas, valem elas, e eu aviso.
 
 ## Como funciona (tudo manual)
