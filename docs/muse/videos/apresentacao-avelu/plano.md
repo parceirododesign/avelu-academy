@@ -23,13 +23,13 @@ Abertura definida pelo usuário: Ricardo vem andando do fundo do escritório, a 
 | 4 | Corte: close-médio, mesma mesa | "Você recebe criativos prontos, já personalizados com a sua loja. É só baixar e publicar nas suas redes sociais." |
 | 5 | Continuação (ou corte de ângulo) | "E no Avelu Academy você assiste a aulas e recebe dicas para apresentar consórcios com clareza e segurança." |
 | 6 | Corte de ângulo | "Você ainda acompanha o seu desempenho na plataforma, para ver o que funciona e ajustar o seu trabalho." |
-| 7 | Plano médio, sorriso, levanta da mesa e acena | "Os resultados dependem do seu trabalho, e não há garantia de ganho. Quer fazer parte? Fale com a equipe da Avelu. Eu te espero!" |
+| 7 | Plano médio, sorriso, levanta da mesa e acena | "Seus resultados dependem somente do seu trabalho em levar pessoas à sua loja. Quer fazer parte? Fale com a equipe da Avelu!" |
 | 8 (reserva) | Plano médio | "Eu sou o Ricardo, assistente virtual da Avelu. Até já!" |
 
 **Pontos para aprovação (usuário e jurídico):**
 - **"um time que não para de crescer"** é uma promessa de resultado/crescimento da empresa. Só pode ficar se a Avelu tiver dado que sustente. Alternativas mais seguras: "um time que está em expansão" ou "um time que está sempre aprendendo e evoluindo".
 - Cena 2: a Avelu se apresenta como plataforma, não administradora.
-- Cena 7: aviso de que não há garantia de ganho; chamada final ("Fale com a equipe da Avelu") a definir.
+- Cena 7: ênfase de que o resultado depende só do trabalho do associado em levar pessoas à sua loja (frase "não há garantia de ganho" retirada a pedido do usuário; o jurídico decide se quer o aviso explícito); chamada final ("Fale com a equipe da Avelu") a definir.
 - As funções das cenas 3 a 6 vêm do README do projeto (loja com link e QR code, criativos personalizados, Academy, desempenho): confirmar que são o que a Avelu quer destacar.
 
 **Observações de produção:**
