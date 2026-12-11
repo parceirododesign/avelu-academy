@@ -19,8 +19,8 @@ O que continua valendo mesmo sem monetizar:
 
 ### A. Persona de IA em tema sensível ✅ (risco mais alto do projeto)
 - Avatar ou apresentador de IA que se passa por **especialista humano** dando conselho sobre **finanças**, saúde, jurídico ou política é barrado, independente da qualidade.
-- Consórcio é produto financeiro. **O Ricardo não pode se apresentar como "consultor financeiro", "especialista em investimentos" ou pessoa real.** Ele é um **personagem/assistente virtual da Avelu** que apresenta a empresa e explica o produto.
-- Nada de recomendar consórcio como investimento, nem dar conselho financeiro personalizado.
+- Os produtos das administradoras são financeiros. **O Ricardo não pode se apresentar como "consultor financeiro", "especialista em investimentos" ou pessoa real.** Ele é um **personagem/assistente virtual da Avelu** que apresenta a empresa e explica o produto.
+- Nada de recomendar produto como investimento, nem dar conselho financeiro personalizado.
 
 ### B. Conteúdo genérico ou repetitivo ✅
 - Aulas e vídeos de venda no mesmo esqueleto (mesma estrutura, voz, trilha e ritmo), trocando só nomes e valores.

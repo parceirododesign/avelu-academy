@@ -26,7 +26,7 @@ Valem para vídeos (públicos, não listados e privados), Shorts, lives, coment�
 - Para a Avelu: sem promessa de contemplação, ganho ou condição que não conste no contrato.
 
 ### Desinformação ✅
-- Foco em enganos com risco de dano grave. Para o canal: números, taxas e regras de consórcio sempre fiéis ao contrato e ao regulamento; exemplos marcados como simulação.
+- Foco em enganos com risco de dano grave. Para o canal: números, taxas e regras dos produtos sempre fiéis ao contrato e ao regulamento; exemplos marcados como simulação.
 
 ### Contexto no vídeo ✅
 - Explicações de contexto precisam estar **no vídeo** (fala ou tela). Título e descrição sozinhos não bastam.
