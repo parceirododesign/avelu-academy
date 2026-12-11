@@ -1,6 +1,6 @@
 # Vídeo 1: Apresentação da Avelu (Ricardo)
 
-Status: **rascunho aguardando aprovação (a)** e revisão do jurídico (e). Segue `docs/muse/PROMPT-FILMES-MUSE.md`.
+Status: **roteiro v2 aguardando aprovação do usuário**; depois (a) plano e (e) jurídico e revisão do jurídico (e). Segue `docs/muse/PROMPT-FILMES-MUSE.md`.
 
 - **Objetivo:** apresentar a Avelu e o que é ser associado/assinante da plataforma (público: futuros vendedores/associados).
 - **Duração final: mínimo de 62 s.** Cenas do Muse têm 10 s e os cortes anti-tranco tiram parte de cada emenda. Por isso o plano usa **7 cenas (70 s brutos)** e uma **cena 8 de reserva**, usada só se a montagem ficar abaixo de 62 s.
@@ -11,20 +11,30 @@ Status: **rascunho aguardando aprovação (a)** e revisão do jurídico (e). Seg
 ## Regra de posicionamento (usuário, 11/12/2026)
 A palavra "consórcio" **pode** ser usada. O que **não pode** é dar a entender que a **Avelu é a administradora de consórcios**. A Avelu é uma **plataforma com várias administradoras no portfólio**, e isso fica claro no vídeo (cena 2). Evitar "nosso consórcio", "nossos grupos", "a Avelu administra" e afins; preferir "consórcios das administradoras do nosso portfólio".
 
-## Roteiro (rascunho, falas do Ricardo)
+## Roteiro v2 (rascunho para aprovação)
 
-Cerca de 20 a 25 palavras por cena, para caber em 10 s.
+Abertura definida pelo usuário: Ricardo vem andando do fundo do escritório, a câmera o acompanha de frente, ele chega perto da câmera e senta na beirada de uma mesa, falando desde o primeiro segundo. Cerca de 20 a 25 palavras por cena (10 s).
 
-| Cena | Fala |
-|---|---|
-| 1 | "Olá! Eu sou o Ricardo, assistente virtual da Avelu. Em pouco mais de um minuto, vou te mostrar como é ser associado." |
-| 2 | "A Avelu não é administradora de consórcios: somos uma plataforma com várias administradoras no portfólio. Cada produto segue o contrato de quem o administra." |
-| 3 | "Como associado, você tem uma loja online com o seu nome, o seu link e o seu QR code, pronta para divulgar." |
-| 4 | "Você recebe criativos prontos, já personalizados com a sua loja. É só baixar e publicar nas suas redes sociais." |
-| 5 | "E no Avelu Academy você assiste a aulas e recebe dicas para apresentar consórcios com clareza e segurança." |
-| 6 | "Você ainda acompanha o seu desempenho na plataforma, para ver o que funciona e ajustar o seu trabalho." |
-| 7 | "Os resultados dependem do seu trabalho, e não há garantia de ganho. Quer conhecer? Fale com a equipe da Avelu. Eu te espero!" |
-| 8 (reserva) | "Eu sou o Ricardo, assistente virtual da Avelu. Até já!" |
+| Cena | Ação | Fala do Ricardo |
+|---|---|---|
+| 1 | Anda do fundo (perto da parede com o logo) até a câmera; câmera recua acompanhando, plano médio de frente | "Você já pensou em fazer parte de um time que não para de crescer? Vem comigo, que eu te apresento a Avelu." |
+| 2 | Chega e senta na beirada da mesa, de frente para a câmera | "Eu sou o Ricardo, assistente virtual da Avelu. Aqui não somos administradora: somos uma plataforma com várias administradoras no portfólio." |
+| 3 | Sentado na mesa, gesto aberto | "Cada produto segue o contrato da administradora. E como associado, você tem uma loja online com seu nome, link e QR code." |
+| 4 | Corte: close-médio, mesma mesa | "Você recebe criativos prontos, já personalizados com a sua loja. É só baixar e publicar nas suas redes sociais." |
+| 5 | Continuação (ou corte de ângulo) | "E no Avelu Academy você assiste a aulas e recebe dicas para apresentar consórcios com clareza e segurança." |
+| 6 | Corte de ângulo | "Você ainda acompanha o seu desempenho na plataforma, para ver o que funciona e ajustar o seu trabalho." |
+| 7 | Plano médio, sorriso, levanta da mesa e acena | "Os resultados dependem do seu trabalho, e não há garantia de ganho. Quer fazer parte? Fale com a equipe da Avelu. Eu te espero!" |
+| 8 (reserva) | Plano médio | "Eu sou o Ricardo, assistente virtual da Avelu. Até já!" |
+
+**Pontos para aprovação (usuário e jurídico):**
+- **"um time que não para de crescer"** é uma promessa de resultado/crescimento da empresa. Só pode ficar se a Avelu tiver dado que sustente. Alternativas mais seguras: "um time que está em expansão" ou "um time que está sempre aprendendo e evoluindo".
+- Cena 2: a Avelu se apresenta como plataforma, não administradora.
+- Cena 7: aviso de que não há garantia de ganho; chamada final ("Fale com a equipe da Avelu") a definir.
+- As funções das cenas 3 a 6 vêm do README do projeto (loja com link e QR code, criativos personalizados, Academy, desempenho): confirmar que são o que a Avelu quer destacar.
+
+**Observações de produção:**
+- Cena 1 é a mais difícil: caminhada de frente com câmera recuando e fala ao mesmo tempo. Pode precisar de refazer. Plano B se falhar 3 vezes: Ricardo já parado perto da mesa e só a chegada final.
+- Ricardo deve sentar na beirada da mesa na cena 2; isso exige a mesa em primeiro plano na imagem de partida (imagem de partida nova a partir de `assets/escritorio-a.jpg`).
 
 **A confirmar com a Avelu / jurídico antes de gerar vídeo:**
 - **Posicionamento (definido pelo usuário em 11/12/2026):** a Avelu **não é a administradora**; é uma plataforma com várias administradoras no portfólio. O jurídico confirma a redação da cena 2, como descrever a relação com as administradoras e se o nome "Avelu Consórcios" (usado no logo) pode induzir a ideia de administradora; por cautela, as falas dizem só "Avelu".
@@ -51,7 +61,7 @@ Telas e quadro **sem texto** (o Muse não gera texto legível). Logo do peito do
 
 | # | Asset | Arquivo | Origem |
 |---|---|---|---|
-| A1 | Escritório amplo e vazio, ângulo A | `escritorio-a.png` | gerar no Muse |
+| A1 | Escritório amplo e vazio, ângulo A (com logo Avelu na parede) | `assets/escritorio-a.jpg` | **pronto, enviado pelo usuário** |
 | A2 | Mesmo escritório, ângulo B (mesa e notebook) | `escritorio-b.png` | gerar anexando A1 |
 | A3 | Mesmo escritório, ângulo C (quadro branco liso) | `escritorio-c.png` | gerar anexando A1 |
 | A4 | Ricardo no ângulo A (primeiro quadro) | `partida.png` | anexa `frente.jpg`, `rosto-frontal.jpg`, `escritorio-a.png` |
