@@ -13,7 +13,7 @@ Legenda: ✅ confirmado na página oficial · ⚠️ divergente · ❓ só nas f
 O que continua valendo mesmo sem monetizar:
 - Divulgação de IA, identidade do Ricardo e conteúdo enganoso (ver `monetizacao-ia-direitos.md` e `diretrizes-comunidade.md`): são regras da plataforma, não do YPP.
 - Evitar persona de IA se passando por especialista financeiro: além de barrar monetização, é risco de reputação e regulatório.
-- Os termos de uso comercial do Muse continuam a confirmar, porque a Avelu é empresa e usa o vídeo para vender.
+- Uso comercial do Muse: confirmado pelo usuário em 11/12/2026. Guardar a prova em `docs/muse/`.
 
 ## 1. O que NÃO monetiza e como isso pega o Ricardo
 

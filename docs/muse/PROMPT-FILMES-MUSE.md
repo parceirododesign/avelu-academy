@@ -114,7 +114,7 @@ Juntar as cenas na ordem: 30 fps, 1920x1080, áudio 48 kHz estéreo. Saída H.26
 - **Descrição:** dizer que o Ricardo é personagem virtual da Avelu, criado com IA, e que valores são simulação ilustrativa. Sem promessa de contemplação.
 - **Música/imagens de terceiros:** só com licença comercial guardada.
 - **Revisão:** o usuário assiste ao vídeo inteiro, com som, antes de subir. O jurídico aprova o roteiro **(e)**.
-- **A confirmar antes de usar comercialmente (a Avelu é empresa):** os termos do muse.ai (vigentes desde 17/11/2026, lidos em 10/12/2026) e os termos de IA da Meta para o Brasil (facebook.com/legal/br-ai-terms, desde 13/05/2026) **não falam de uso comercial nem de quem é dono do que o Muse gera**. Obter confirmação por escrito antes de usar em venda ou anúncio.
+- **Uso comercial do Muse: confirmado pelo usuário em 11/12/2026** (pesquisa própria). Os termos públicos do muse.ai (vigentes desde 17/11/2026) e os da Meta para o Brasil não dizem isso de forma expressa, então **guardar a prova (print/link do termo ou resposta oficial) em `docs/muse/`** para a Avelu ter registro.
   - A cláusula 4.25 dos termos do Muse proíbe remover a marca d'água, a marcação legível por máquina e os metadados que a Meta põe nas saídas. Ainda não se sabe se reprocessar no ffmpeg conta como remoção; até confirmar, não cortar nem cobrir marca d'água visível.
   - Não confundir com musevideo.ai: é outro site.
 
