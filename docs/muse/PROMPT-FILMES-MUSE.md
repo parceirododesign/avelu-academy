@@ -30,8 +30,8 @@ Pré-requisitos: Node e ffmpeg no computador onde a montagem for feita, e o Muse
 
 ### Regras específicas da Avelu (roteiro)
 
-- **A palavra "consórcio(s)" não aparece em nenhuma mídia** (falas, textos na tela, legendas, descrição, título, logo da polo). A Avelu **não é a administradora**: é uma **plataforma com várias administradoras no portfólio**, e o Ricardo deixa isso claro. Usar "produtos" ou "planos das administradoras do nosso portfólio".
-- Ricardo se apresenta como **assistente virtual / personagem da Avelu** (nunca "da Avelu Consórcios"), nunca como consultor humano real nem especialista financeiro.
+- **A Avelu não é a administradora de consórcios.** A palavra "consórcio" pode ser usada, mas nunca de modo que sugira que a Avelu administra grupos. A Avelu é uma **plataforma com várias administradoras no portfólio**, e o Ricardo deixa isso claro. Evitar "nosso consórcio", "nossos grupos", "a Avelu administra".
+- Ricardo se apresenta como **assistente virtual / personagem da Avelu** (nas falas, só "da Avelu"), nunca como consultor humano real nem especialista financeiro.
 - Nenhuma promessa de contemplação, prazo, valorização ou ganho. Contemplação depende de sorteio ou lance.
 - Ao citar parcela ou crédito, citar também as taxas; números sempre como "simulação ilustrativa".
 - Sem depoimento de "cliente" ou "contemplado" com o rosto do Ricardo ou de pessoa gerada.
@@ -42,12 +42,12 @@ Pré-requisitos: Node e ffmpeg no computador onde a montagem for feita, e o Muse
 Mantém o rosto idêntico entre cenas. Não alterar.
 
 ```
-Ricardo: homem adulto de cerca de 30 anos, pele clara de tom levemente quente, cabelo castanho-escuro curto com volume e textura no topo e laterais e nuca curtas e afiladas, olhos azul-acinzentados, sobrancelhas castanho-escuras bem marcadas, barba rala curta e bem aparada, sorriso discreto de canto de boca, porte atlético médio, postura ereta. Veste polo branca de piquê com o logotipo azul "avelu" pequeno bordado, sem nenhum texto abaixo dele no peito esquerdo, calça jeans azul escura reta e tênis azul-acinzentado escuro de sola branca.
+Ricardo: homem adulto de cerca de 30 anos, pele clara de tom levemente quente, cabelo castanho-escuro curto com volume e textura no topo e laterais e nuca curtas e afiladas, olhos azul-acinzentados, sobrancelhas castanho-escuras bem marcadas, barba rala curta e bem aparada, sorriso discreto de canto de boca, porte atlético médio, postura ereta. Veste polo branca de piquê com o logotipo azul "avelu consórcios" pequeno bordado no peito esquerdo, calça jeans azul escura reta e tênis azul-acinzentado escuro de sola branca.
 ```
 
 ## 2. Referência e imagem de partida
 
-- **Referência:** o datasheet em `public/ricardo/`. **Atenção:** o logo da polo nessas imagens tem a palavra "consórcios" em letras pequenas abaixo de "avelu". Antes do primeiro vídeo, gerar versões corrigidas (logo só "avelu") a partir de `frente.jpg` e `rosto-frontal.jpg`, salvar como `frente-sem-texto.png` e `rosto-sem-texto.png` e usar **só essas** como anexo. Nunca anexar as originais.
+- **Referência:** já existe, é o datasheet. Usar `public/ricardo/frente.jpg` (corpo inteiro) e `public/ricardo/rosto-frontal.jpg` (rosto). Não é preciso gerar outra.
 - **Imagem de partida:** UMA imagem que é o primeiro quadro do vídeo, no cenário da história (ex.: escritório da Avelu, estúdio claro), com o Ricardo em plano médio, anexando as referências acima. Salvar como `partida.png`. Conferir e esperar aprovação **(b)**.
 - Pedir cenário sem texto, sem logotipo de terceiros e com o logo do peito do Ricardo legível.
 
@@ -73,7 +73,7 @@ Anexo 1: ponto de partida ("o vídeo começa EXATAMENTE nesta imagem"). Anexo 2:
 Texto base (preencher o que está entre colchetes):
 
 ```
-Ricardo (descrição fixa acima) [ação desta cena]. Ninguém se transforma: Ricardo fica sempre com o mesmo rosto, o mesmo corpo, a mesma idade e a mesma roupa, e não aparecem personagens novos. O logotipo azul "avelu" no peito esquerdo da polo nunca muda de cor, forma ou posição. A roupa não ganha emblemas, cintos nem cores novas. Mantenha a mesma luz, cor e exposição da imagem anexada. Som de fundo: [som deste lugar]. Sem música. Sem texto na tela. Fala em português do Brasil, sempre com o mesmo sotaque neutro e a mesma voz masculina calma e confiante. Ricardo fala: "[fala curta]". Boca sincronizada com a fala, olhar para a câmera, gestos naturais e discretos. No último segundo, Ricardo fica em plano médio, com o rosto bem visível, no meio de um gesto natural. Um só vídeo de 10 segundos, 16:9. Não me faça perguntas.
+Ricardo (descrição fixa acima) [ação desta cena]. Ninguém se transforma: Ricardo fica sempre com o mesmo rosto, o mesmo corpo, a mesma idade e a mesma roupa, e não aparecem personagens novos. O logotipo azul "avelu consórcios" no peito esquerdo da polo nunca muda de cor, forma ou posição. A roupa não ganha emblemas, cintos nem cores novas. Mantenha a mesma luz, cor e exposição da imagem anexada. Som de fundo: [som deste lugar]. Sem música. Sem texto na tela. Fala em português do Brasil, sempre com o mesmo sotaque neutro e a mesma voz masculina calma e confiante. Ricardo fala: "[fala curta]". Boca sincronizada com a fala, olhar para a câmera, gestos naturais e discretos. No último segundo, Ricardo fica em plano médio, com o rosto bem visível, no meio de um gesto natural. Um só vídeo de 10 segundos, 16:9. Não me faça perguntas.
 ```
 
 - Cena sem fala: "Nesta cena ninguém fala: só o som de fundo e efeitos."

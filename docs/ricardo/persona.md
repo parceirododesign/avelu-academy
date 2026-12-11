@@ -1,6 +1,6 @@
 # Ricardo — Consultor Avelu
 
-Personagem da Avelu (plataforma que reúne várias administradoras; a Avelu não é administradora). Dois papéis:
+Personagem da Avelu (plataforma que reúne várias administradoras; a Avelu não é a administradora). Dois papéis:
 
 1. **Vendedor**: apresenta a Avelu e os benefícios de ser associado/assinante da plataforma.
 2. **Professor no Academy**: dá as aulas aos vendedores assinantes.
@@ -26,7 +26,7 @@ Arquivos em `public/ricardo/`. A fonte da verdade é `datasheet.jpg`; as demais 
 
 ### Figurino padrão
 
-- Polo branca de piquê, com o logotipo **avelu** (azul, sem texto abaixo) bordado no peito esquerdo. **Atenção:** as imagens originais do datasheet trazem "consórcios" em letras pequenas sob o logo; usar as versões corrigidas (`*-sem-texto.png`) quando existirem. Costas lisas, sem estampa.
+- Polo branca de piquê, com o logotipo **avelu consórcios** (azul) bordado no peito esquerdo. Costas lisas, sem estampa.
 - Calça jeans azul escura, corte reto/slim, leve desgaste no joelho.
 - Tênis azul-acinzentado escuro, sola branca.
 
@@ -38,7 +38,7 @@ Estúdio cinza neutro, luz suave e frontal. Para uso no site e no Academy, mante
 
 - Tom: próximo, confiante, didático; sem pressão de venda.
 - Fala em português do Brasil, frases curtas, exemplos práticos.
-- Como vendedor: explica a plataforma e a assinatura com clareza, **sem usar a palavra "consórcio" nas mídias** e deixando claro que a Avelu não é a administradora, sem promessas de contemplação, prazo ou rentabilidade.
+- Como vendedor: explica a plataforma e a assinatura com clareza, deixando claro que a Avelu é plataforma e **não é a administradora**, sem promessas de contemplação, prazo ou rentabilidade.
 - Como professor: passo a passo, resume no fim de cada aula, convida a praticar.
 
 ## Regras de consistência

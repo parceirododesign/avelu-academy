@@ -8,8 +8,8 @@ Status: **rascunho aguardando aprovação (a)** e revisão do jurídico (e). Seg
 - **Cenário:** escritório da Avelu, criado do zero (assets abaixo).
 - **Pasta:** `docs/muse/videos/apresentacao-avelu/`
 
-## Regra de linguagem (usuário, 11/12/2026)
-**A palavra "consórcio(s)" não aparece em nenhuma mídia do Ricardo**: falas, textos na tela, legendas, descrição, título, logo da polo e cenário. A Avelu nunca deve parecer a administradora; ela é a plataforma que reúne várias administradoras. Quando for preciso falar do que é vendido, usar "produtos" ou "planos das administradoras do nosso portfólio".
+## Regra de posicionamento (usuário, 11/12/2026)
+A palavra "consórcio" **pode** ser usada. O que **não pode** é dar a entender que a **Avelu é a administradora de consórcios**. A Avelu é uma **plataforma com várias administradoras no portfólio**, e isso fica claro no vídeo (cena 2). Evitar "nosso consórcio", "nossos grupos", "a Avelu administra" e afins; preferir "consórcios das administradoras do nosso portfólio".
 
 ## Roteiro (rascunho, falas do Ricardo)
 
@@ -18,16 +18,16 @@ Cerca de 20 a 25 palavras por cena, para caber em 10 s.
 | Cena | Fala |
 |---|---|
 | 1 | "Olá! Eu sou o Ricardo, assistente virtual da Avelu. Em pouco mais de um minuto, vou te mostrar como é ser associado." |
-| 2 | "A Avelu não é uma administradora: somos uma plataforma com várias administradoras no nosso portfólio. Cada produto segue o contrato da administradora responsável." |
+| 2 | "A Avelu não é administradora de consórcios: somos uma plataforma com várias administradoras no portfólio. Cada produto segue o contrato de quem o administra." |
 | 3 | "Como associado, você tem uma loja online com o seu nome, o seu link e o seu QR code, pronta para divulgar." |
 | 4 | "Você recebe criativos prontos, já personalizados com a sua loja. É só baixar e publicar nas suas redes sociais." |
-| 5 | "E no Avelu Academy você assiste a aulas e recebe dicas para apresentar os produtos com clareza e segurança." |
+| 5 | "E no Avelu Academy você assiste a aulas e recebe dicas para apresentar consórcios com clareza e segurança." |
 | 6 | "Você ainda acompanha o seu desempenho na plataforma, para ver o que funciona e ajustar o seu trabalho." |
 | 7 | "Os resultados dependem do seu trabalho, e não há garantia de ganho. Quer conhecer? Fale com a equipe da Avelu. Eu te espero!" |
 | 8 (reserva) | "Eu sou o Ricardo, assistente virtual da Avelu. Até já!" |
 
 **A confirmar com a Avelu / jurídico antes de gerar vídeo:**
-- **Posicionamento (definido pelo usuário em 11/12/2026):** a Avelu **não é a administradora**; é uma plataforma com várias administradoras no portfólio. O jurídico confirma a redação da cena 2 e como descrever a relação com as administradoras.
+- **Posicionamento (definido pelo usuário em 11/12/2026):** a Avelu **não é a administradora**; é uma plataforma com várias administradoras no portfólio. O jurídico confirma a redação da cena 2, como descrever a relação com as administradoras e se o nome "Avelu Consórcios" (usado no logo) pode induzir a ideia de administradora; por cautela, as falas dizem só "Avelu".
 - Se as funções citadas (loja com link e QR code, criativos personalizados, Academy, desempenho) são o que a Avelu quer destacar. Vieram do README do projeto.
 - Chamada final: "Fale com a equipe da Avelu" ou outro canal (site, WhatsApp, link)?
 - Se há taxas ou valores a mostrar na tela (texto entra na montagem, nunca no Muse).
@@ -54,17 +54,16 @@ Telas e quadro **sem texto** (o Muse não gera texto legível). Logo do peito do
 | A1 | Escritório amplo e vazio, ângulo A | `escritorio-a.png` | gerar no Muse |
 | A2 | Mesmo escritório, ângulo B (mesa e notebook) | `escritorio-b.png` | gerar anexando A1 |
 | A3 | Mesmo escritório, ângulo C (quadro branco liso) | `escritorio-c.png` | gerar anexando A1 |
-| A0 | **Datasheet corrigido:** `frente.jpg` e `rosto-frontal.jpg` com o logo da polo só "avelu", sem a palavra "consórcios" | `frente-sem-texto.png`, `rosto-sem-texto.png` | pedir ao Muse que edite as imagens anexadas |
-| A4 | Ricardo no ângulo A (primeiro quadro) | `partida.png` | anexa `frente-sem-texto.png`, `rosto-sem-texto.png`, `escritorio-a.png` |
+| A4 | Ricardo no ângulo A (primeiro quadro) | `partida.png` | anexa `frente.jpg`, `rosto-frontal.jpg`, `escritorio-a.png` |
 
 Estilo do escritório: moderno e claro, madeira clara e branco, plantas, janela com luz natural de dia, sem logotipos nem textos legíveis nas paredes (o logo da Avelu, se necessário, entra na montagem).
 
 ## Pedidos ao Muse (estimativa)
 
-- Imagens: 5 assets (A0 a A4) + 3 cortes (cenas 3, 5, 7) = **8** (A0 conta 2 edições se o Muse não fizer rosto e corpo juntos)
+- Imagens: 4 assets (A1 a A4) + 3 cortes (cenas 3, 5, 7) = **7**
 - Vídeos: 7 cenas = **7** (+ 1 se precisar da cena 8)
 - Margem para refazer: **4**
-- **Total estimado: 19 a 21 pedidos.**
+- **Total estimado: 18 a 19 pedidos.**
 
 ## Montagem
 

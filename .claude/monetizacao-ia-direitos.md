@@ -39,7 +39,7 @@ Proibido: miniatura que **promete o que o vídeo não mostra**; falsificação d
 ## 6. Produto regulado (administradoras) — a validar com o jurídico da Avelu
 Não vem das páginas do YouTube; é cuidado do projeto. Confirmar com o jurídico/compliance antes de publicar:
 - Consórcio é regulado pelo Banco Central. **A Avelu não é a administradora**: é plataforma com várias administradoras no portfólio. Cada oferta deve mostrar a administradora responsável e que ela é autorizada.
-- **A palavra "consórcio(s)" não aparece nas mídias do Ricardo** (decisão do usuário, 11/12/2026), para não induzir que a Avelu é a administradora.
+- A palavra "consórcio" pode ser usada nas mídias do Ricardo (usuário, 11/12/2026), mas **nada pode dar a entender que a Avelu é a administradora**.
 - **Não prometer** contemplação, prazo de contemplação, valorização ou lucro. Contemplação depende de sorteio ou lance.
 - Mostrar taxas (administração, fundo de reserva, seguro) quando citar parcela ou crédito.
 - Exemplos com números: marcar como "simulação ilustrativa".
